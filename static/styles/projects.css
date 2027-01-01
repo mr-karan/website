@@ -1,0 +1,32 @@
+/* Projects: a range raised from the star counts, then the same list in the tints an atlas uses for height. */
+.range .sheet { height: clamp(520px, 94svh, 940px); }
+.flags { position: absolute; z-index: 1; inset: 0; opacity: 0; transition: opacity .5s .3s; pointer-events: none; } .flags.up { opacity: 1; } .no-press .flags { display: none; }
+.flag { position: absolute; padding: .34em .6em .28em; background: var(--i-white); color: var(--i-key); border: 2px solid var(--i-key); font: 600 .92rem/1.1 var(--sign); text-decoration: none; white-space: nowrap; pointer-events: auto; transform-origin: 0 100%; }
+.flag::after { content: ""; position: absolute; left: calc(var(--at, 0px) - 2px); top: -2px; width: 2px; height: var(--pole); background: linear-gradient(var(--i-key) 0 0) 0 100% / 100% calc(100% - 1.7em) no-repeat; pointer-events: none; }
+.flag b { font-weight: 800; } .flag:hover { background: var(--i-yellow); color: var(--i-key); z-index: 2; } .flag span { font-variant-numeric: tabular-nums; }
+
+.intro { padding: clamp(24px, 4svh, 44px) var(--gap) clamp(40px, 7svh, 76px) max(var(--gap), 6vw); } .intro p { margin: 0; max-width: 34em; text-wrap: pretty; }
+
+/* The tints of a school atlas: snow, rock, forest, sea. Each edge is a contour, with two more drawn inside it. */
+.band { --tint: var(--i-white); --much: 60%; --fill: color-mix(in oklab, var(--tint) var(--much), var(--paper)); position: relative; padding: 30px var(--gap) 96px max(var(--gap), 6vw); background: var(--fill) url(/print/washi.avif) 0 0 / 512px; }
+.snow { --much: 92%; } .rock { --tint: #c98d63; } .wood { --tint: #8fb064; } .sea { --tint: #6aa3c4; }
+[data-light="night"] .band { --much: 30%; } [data-light="night"] .snow { --much: 26%; }
+.band::before, .band::after { content: ""; position: absolute; left: 0; right: 0; }
+.band::before { bottom: calc(100% - 1px); height: 46px; background: var(--fill); -webkit-mask: var(--edge) 0 0 / 1400px 46px repeat-x; mask: var(--edge) 0 0 / 1400px 46px repeat-x; }
+.band::after { top: -46px; height: 120px; background: color-mix(in oklab, var(--ink) 34%, var(--fill)); -webkit-mask: var(--lines) 0 0 / 1400px 120px repeat-x; mask: var(--lines) 0 0 / 1400px 120px repeat-x; pointer-events: none; }
+.band {
+  --edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46V24C60 8 120 6 190 16s90 24 160 20 110-34 190-32 110 32 180 34 110-24 180-28 110 18 170 20 100-20 170-22 90 14 160 16V46z'/%3E%3C/svg%3E");
+  --lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 120' preserveAspectRatio='none' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M0 24C60 8 120 6 190 16s90 24 160 20 110-34 190-32 110 32 180 34 110-24 180-28 110 18 170 20 100-20 170-22 90 14 160 16'/%3E%3Cpath stroke-width='1.2' d='M0 58C70 40 130 44 200 52s90 18 160 14 110-28 180-26 120 30 190 30 100-24 170-26 110 20 180 20 90-18 160-20 100 14 160 14M0 88C80 74 150 80 220 86s80 12 150 8 120-22 180-20 120 26 190 24 100-18 160-20 120 18 190 18 90-14 150-16 100 10 160 8'/%3E%3C/svg%3E");
+}
+.band h2 { position: relative; z-index: 1; margin: 0 0 .9em; font: 700 1.5rem/1 var(--sign); display: inline-block; padding: .1em .35em .02em; margin-left: -.35em; background: var(--fill); font-variant-numeric: tabular-nums; }
+.band ul { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; display: grid; gap: 2em clamp(24px, 4vw, 60px); }
+.band li { min-width: 0; outline: 0; } .band h3 { margin: 0; font: 700 1em/1.15 var(--sign); display: inline; overflow-wrap: anywhere; } .band h3 a { text-decoration-color: transparent; } .band .high { font: 600 1em/1.15 var(--sign); margin-left: .35em; white-space: nowrap; font-variant-numeric: tabular-nums; color: color-mix(in oklab, var(--ink) 78%, var(--fill)); }
+.band p { margin: .3em 0 .2em; line-height: 1.38; text-wrap: pretty; } .band small { font: 500 .86rem/1.3 var(--sign); color: color-mix(in oklab, var(--ink) 80%, var(--fill)); }
+.band li:target { animation: found 2.4s; } @keyframes found { 0%, 40% { box-shadow: -14px 0 0 var(--fill), -20px 0 0 var(--mark); } }
+
+.snow ul { grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); } .snow h3 { font: 400 clamp(2.6rem, 6vw, 5.4rem)/1 var(--brush); display: block; } .snow .high { margin: .3em 0 0; font-size: 1.7rem; font-weight: 700; } .snow p { font-size: 1.12em; max-width: 25em; }
+.rock ul { grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); } .rock h3 { font: 400 clamp(1.7rem, 2.9vw, 2.6rem)/1.05 var(--brush); } .rock .high { font-size: 1.25rem; font-weight: 700; }
+.wood ul { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); font-size: .92em; } .wood h3, .wood .high { font-size: 1.28rem; }
+.sea ul { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 1.5em 34px; font-size: .84em; } .sea h3 { font-size: 1.1rem; } .sea { padding-bottom: 120px; }
+.range .tailgate { margin-top: 0; }
+@media (max-width: 640px) { .range .sheet { height: clamp(500px, 84svh, 720px); } .flag { font-size: .84rem; padding: .3em .45em .24em; } }

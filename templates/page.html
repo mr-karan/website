@@ -1,45 +1,41 @@
 {% extends "base.html" %}
 
-{% block title %}{{ page.title }} | {{ super() }}{% endblock %}
+{% block title %}{{ page.title }} | {{ super() }}{% endblock title %}
+{% block region %}{{<region_of page={page} />}}{% endblock region %}
+{% block seed %}{% if page.date %}{{ page.date | date(format="%j%y") }}{% else %}11{% endif %}{% endblock seed %}
+{% block kind %}post{% endblock kind %}
+{% block styles %}<link rel="stylesheet" href="{{ get_url(path="styles/post.css", cachebust=true) }}">{% endblock styles %}
+{% block scripts %}<script type="module" src="{{ get_url(path="js/road.js", cachebust=true) }}"></script>{% endblock scripts %}
+
+{# A dash stays with the word before it: the first space put back is a no-break one. #}
+{% block lettering %}<h1 class="painted">{{ page.title | replace(from=" - ", to=" - ") }}</h1>{% endblock lettering %}
 
 {% block main %}
-  {%- if page.draft %}
-  <div class="draft-banner">
-    <span class="draft-icon">✎</span>
-    <span class="draft-text">DRAFT</span>
-    <span class="draft-note">This post is unpublished and only visible in local preview</span>
+<article class="ride" data-words="{{ page.word_count }}">
+  <div class="roadside" aria-hidden="true">{% include "art/roadside.html" %}</div>
+  <div class="margin">
+    <p class="when">
+      {%- if page.date %}<time datetime="{{ page.date | date(format="%Y-%m-%dT%H:%M:%S%:z") }}">{{ page.date | date(format=config.extra.date_format) }}</time>{% endif %}
+      <span>{{ page.reading_time }} min, {{ page.word_count | num_format }} words</span>
+      {%- if page.draft %} <span class="draft">Draft</span>{% endif %}
+    </p>
+    <p class="tags">
+      {%- for name, taxon in page.taxonomies %}{% for item in taxon %}<a href="{{ get_taxonomy_url(kind=name | slugify, name=item) }}">{{ item }}</a>{% endfor %}{% endfor -%}
+    </p>
+    <img class="seal" src="/images/website/seal.svg" alt="" width="58" height="58">
   </div>
-  {%- endif %}
-  {%- if not page.extra.menu %}
-    <h1>{{ page.title }}</h1>
-    <div class="meta">
-      {%- if page.date %}
-      <div class="post-date">
-              <i>
-                  <time datetime='{{ page.date | date(format='%Y-%m-%dT%H:%M:%S%:z') }}' pubdate>
-                      {{- page.date | date(format=config.extra.date_format) -}}
-                  </time>
-              </i>
-      </div>
-      <div class="reading-time">
-          {% set word_count = page.content | split(pat=" ") | length %}
-          {% set reading_time = (word_count / 250) | round %}
-          <i>{{ reading_time }} minutes ({{ word_count }} words)</i>
-      </div>
-      {%- endif %}
-  </div>  
-    {%- endif %}
-  <main>
+  <div class="prose">
     {{ page.content | safe }}
-  </main>
-  <p class="tags">
-    {%- if page.taxonomies %}
-      {%- for name, taxon in page.taxonomies %}
-        {{ name | capitalize }}:
-        {%- for item in taxon %}
-          <a href="{{ get_taxonomy_url(kind=name | slugify, name=item) }}">#{{ item }}</a>
-        {%- endfor %}
-      {%- endfor %}
+  </div>
+  {%- if page.lower or page.higher %}
+  <nav class="fingerpost" aria-label="Before and after">
+    {%- if page.lower %}
+    <a class="arm back" href="{{ page.lower.permalink }}" rel="prev"><small>Earlier</small>{{ page.lower.title }}</a>
     {%- endif %}
-  </p>
-{% endblock %}
+    {%- if page.higher %}
+    <a class="arm on" href="{{ page.higher.permalink }}" rel="next"><small>Later</small>{{ page.higher.title }}</a>
+    {%- endif %}
+  </nav>
+  {%- endif %}
+</article>
+{% endblock main %}

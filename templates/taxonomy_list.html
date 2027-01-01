@@ -1,14 +1,25 @@
 {% extends "base.html" %}
 
+{% block title %}Tags | {{ super() }}{% endblock title %}
+{% block region %}desert{% endblock region %}
+{% block seed %}17{% endblock seed %}
+{% block kind %}tuner{% endblock kind %}
+{% block styles %}<link rel="stylesheet" href="{{ get_url(path="styles/tuner.css", cachebust=true) }}">{% endblock styles %}
+{% block scripts %}<script type="module" src="{{ get_url(path="js/tuner.js", cachebust=true) }}"></script>{% endblock scripts %}
+{% block lettering %}<h1 class="painted" data-paint>Tags</h1>{% endblock lettering %}
+
 {% block main %}
-  <main>
-    <small>
-      <div>
-        {% set tags = get_taxonomy(kind="tags") %}
-        {% for post in tags.items %}
-          <a href="{{ post.permalink }}">#{{ post.name }}</a>&nbsp;
-        {% endfor %}
-      </div>
-    </small>
-  </main>
-{% endblock %}
+<div class="wireless lit">
+  <div class="cabinet">
+    <div class="glass">
+      <ul class="stations">
+        {%- for t in terms %}
+        <li class="n{% if t.page_count >= 9 %}4{% elif t.page_count >= 5 %}3{% elif t.page_count >= 2 %}2{% else %}1{% endif %}"><a href="{{ t.permalink }}">{{ t.name }}</a> <span>{{ t.page_count }}</span></li>
+        {%- endfor %}
+      </ul>
+      <i class="needle" aria-hidden="true"></i>
+    </div>
+    <div class="front" aria-hidden="true"><i class="knob"></i><div class="cloth"></div><i class="knob"></i></div>
+  </div>
+</div>
+{% endblock main %}

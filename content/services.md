@@ -1,13 +1,39 @@
 +++
 title = "Services"
+template = "services.html"
+
+[[extra.services]]
+name = "doggo"
+url = "https://doggo.mrkaran.dev/"
+about = "DNS lookups in the browser, over UDP, TCP, HTTPS, TLS or QUIC."
+
+[[extra.services]]
+name = "logchef"
+url = "https://demo.logchef.app/"
+price = "demo"
+about = "Search, dashboards and alerts for logs in ClickHouse, VictoriaLogs and Loki."
+
+[[extra.services]]
+name = "paraph"
+url = "https://demo.paraph.page/"
+price = "demo"
+about = "Write Markdown together, with comments and suggested edits. Resets every hour."
+
+[[extra.services]]
+name = "worthnook"
+url = "https://demo.worthnook.app/"
+price = "demo"
+about = "A budget app you host yourself."
+
+[[extra.services]]
+name = "nomcfg"
+url = "https://nomcfg.mrkaran.dev/"
+about = "Fill in a form, get a Nomad job spec."
+
+[[extra.services]]
+name = "cagr"
+url = "https://cagr.mrkaran.dev/"
+about = "Compound interest in rupees, with step-up SIPs, inflation and tax."
 +++
 
 I run a few public services for my personal use. Feel free to use them if you find them useful.
-
-| Service | GitHub |
-| --- | --- |
-| [cloak.mrkaran.dev](https://cloak.mrkaran.dev/) | [mr-karan/cloak](https://github.com/mr-karan/cloak) |
-| [doggo.mrkaran.dev](https://doggo.mrkaran.dev/) | [mr-karan/doggo](https://github.com/mr-karan/doggo) |
-| [cagr.mrkaran.dev](https://cagr.mrkaran.dev/) | |
-| [prom2grafana.mrkaran.dev](https://prom2grafana.mrkaran.dev/) | [mr-karan/prom2grafana](https://github.com/mr-karan/prom2grafana) |
-| [demo.logchef.app](https://demo.logchef.app/) | [mr-karan/logchef](https://github.com/mr-karan/logchef) |

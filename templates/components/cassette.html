@@ -1,0 +1,16 @@
+{# A talk as a cassette. #}
+{% component cassette(talk: map, tint: integer = 0) -%}
+<div class="cassette c{{ tint % 6 }}">
+  <svg viewBox="0 0 300 190" aria-hidden="true">
+    <path fill="var(--shell)" stroke="var(--i-key)" stroke-width="3" d="M10 2h280a8 8 0 0 1 8 8v168a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8V10a8 8 0 0 1 8-8z"/>
+    <path fill="var(--card)" stroke="var(--i-key)" stroke-width="2.4" d="M20 14h260a5 5 0 0 1 5 5v109a5 5 0 0 1-5 5H20a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5z"/>
+    <path fill="var(--band)" d="M16 78h268v14H16z"/><path fill="var(--band2)" d="M16 92h268v14H16z"/><path fill="var(--band)" opacity=".55" d="M16 106h268v12H16z"/>
+    <rect x="66" y="74" width="168" height="48" rx="24" fill="var(--i-key)"/><path fill="var(--i-wood-dark)" d="M112 80h76v36h-76z"/><path fill="var(--i-glass)" opacity=".28" d="M120 80h22l-14 36h-14z"/>
+    <g class="reel" transform="translate(95 98)"><circle r="18" fill="var(--i-white)"/><path fill="var(--i-key)" d="M-4-18h8v8h-8zM-4 10h8v8h-8zM-18-4h8v8h-8zM10-4h8v8h-8z"/><circle r="7" fill="var(--i-key)"/></g>
+    <g class="reel" transform="translate(205 98)"><circle r="18" fill="var(--i-white)"/><path fill="var(--i-key)" d="M-4-18h8v8h-8zM-4 10h8v8h-8zM-18-4h8v8h-8zM10-4h8v8h-8z"/><circle r="7" fill="var(--i-key)"/></g>
+    <path fill="var(--trap)" stroke="var(--i-key)" stroke-width="2.4" stroke-linejoin="round" d="M64 186l11-40h150l11 40z"/><circle cx="98" cy="170" r="6" fill="var(--i-key)"/><circle cx="202" cy="170" r="6" fill="var(--i-key)"/><circle cx="150" cy="164" r="4" fill="var(--i-key)"/>
+    <g fill="var(--trap)" stroke="var(--i-key)" stroke-width="1.6"><circle cx="12" cy="176" r="4.5"/><circle cx="288" cy="176" r="4.5"/></g>
+  </svg>
+  <b>{% if talk.url %}<a href="{{ talk.url }}">{{ talk.title }}</a>{% else %}{{ talk.title }}{% endif %}</b>
+</div>
+{%- endcomponent cassette %}

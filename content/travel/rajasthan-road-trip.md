@@ -7,6 +7,9 @@ in_search_index = true
 [taxonomies]
 travel_tags = ["travel", "roadtrip"]
 [extra]
+photo = "static/images/travel/rj22/13.jpg"
+place = "Rajasthan"
+region = "desert"
 og_preview_img = "/images/travel/rj22/13.jpg"
 +++
 

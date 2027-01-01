@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} | {{ super() }}{% endblock title %}
+{% block region %}ladakh{% endblock region %}
+{% block seed %}2{% endblock seed %}
+{% block kind %}travel{% endblock kind %}
+{% block styles %}<link rel="stylesheet" href="{{ get_url(path="styles/travel.css", cachebust=true) }}">{% endblock styles %}
+{% block scripts %}<script type="module" src="{{ get_url(path="js/posters.js", cachebust=true) }}"></script>{% endblock scripts %}
+{% block lettering %}<h1 class="painted" data-paint>{{ section.title }}</h1>{% endblock lettering %}
+
+{% block main %}
+<div class="intro"><p>{{ section.description | markdown(inline=true) | safe }}.</p></div>
+<div class="trips">
+  {%- for p in section.pages %}
+  <article class="trip">
+    <a class="poster" href="{{ p.permalink }}" data-region="{{<region_of page={p} />}}" data-seed="{{ p.date | date(format="%j") }}" tabindex="-1" aria-hidden="true">
+      <canvas></canvas>
+      <b class="painted">{{ p.extra.place | default(value=p.title) }}</b>
+      <span>{{ p.date | date(format="%B %Y") }}</span>
+    </a>
+    {%- if p.extra.photo is defined %}
+    {%- set photo = resize_image(path=p.extra.photo, width=900, height=660, op="fill", format="webp", quality=80) %}
+    <a class="photo" href="{{ p.permalink }}" tabindex="-1"><img src="{{ photo.url }}" width="900" height="660" alt="" loading="lazy"></a>
+    {%- endif %}
+    <div class="about">
+      <h2><a href="{{ p.permalink }}">{{ p.title }}</a></h2>
+      {%- if p.description %}
+      <p>{{ p.description }}</p>
+      {%- endif %}
+      <p class="when"><time datetime="{{ p.date | date(format="%Y-%m-%d") }}">{{ p.date | date(format=config.extra.date_format) }}</time>, {{ p.reading_time }} min{% if p.draft %} <span class="draft">Draft</span>{% endif %}</p>
+    </div>
+  </article>
+  {%- endfor %}
+</div>
+{% endblock main %}

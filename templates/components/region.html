@@ -1,0 +1,11 @@
+{# Which country a page is printed in. Set `region` under [extra] to choose, or let the tags decide. #}
+{% component region_of(page: map) -%}
+{%- set tags = page.taxonomies.tags | default(value=[]) | join(sep=",") | lower -%}
+{%- if page.extra.region is defined -%}{{ page.extra.region }}
+{%- elif tags is matching(pat="(^|,)(travel|roadtrip|life|personal|music|thoughts|rant)(,|$)") -%}ladakh
+{%- elif tags is matching(pat="nomad|kubernetes|docker") -%}desert
+{%- elif tags is matching(pat="networking|dns|wireguard|tailscale|vector") -%}ghats
+{%- elif tags is matching(pat="golang|programming|python|shell|oss|clickhouse|postgres") -%}hills
+{%- else -%}city
+{%- endif -%}
+{%- endcomponent region_of %}

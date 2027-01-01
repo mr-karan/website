@@ -1,0 +1,25 @@
+/* Things that turn up both on the road and on their own pages. */
+
+/* ------------------------------------------------------------------ matchboxes */
+.matchbox { --face: #d8372a; --ray: #e8543a; --name: #1b1a3a; position: relative; display: block; aspect-ratio: 1 / 1.24; color: var(--i-key); text-decoration: none; isolation: isolate; }
+.matchbox:hover { background: none; color: var(--i-key); }
+.matchbox .label { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; align-items: stretch; background: var(--face); border: .16em solid var(--i-key); border-radius: .22em; box-shadow: inset 0 0 0 .2em var(--i-white), .3em .34em 0 color-mix(in oklab, var(--i-key) 30%, transparent); padding: .5em .5em .42em; overflow: hidden; font-family: var(--sign); transition: transform .32s cubic-bezier(.3, 1.2, .4, 1); }
+.matchbox .emblem { flex: 1 1 0; min-height: 0; width: 100%; } .emblem use:first-child { fill: var(--ray); }
+.matchbox b { display: grid; place-items: center; min-height: 3.5em; margin: .18em .1em 0; padding: .3em .5em .22em; background: var(--i-white); border: .11em solid var(--i-key); font-weight: 700; font-size: 1em; line-height: 1.1; text-align: center; text-wrap: balance; color: var(--i-key); }
+.matchbox small { margin-top: .42em; font-weight: 600; font-size: .7em; line-height: 1; text-align: center; color: var(--i-white); }
+.matchbox .tray { position: absolute; inset: .5em .3em .5em auto; width: 34%; border: .16em solid var(--i-key); border-radius: .16em; background: radial-gradient(circle at .74em 50%, var(--i-red-dark) 0 .3em, transparent .32em) 100% 0 / 1.5em .82em, linear-gradient(90deg, var(--i-sand) 0 0) 0 0, var(--i-sand); background: radial-gradient(ellipse .42em .27em at calc(100% - .9em) 50%, var(--i-red-dark) 98%, transparent) 0 0 / 100% .74em, repeating-linear-gradient(0deg, var(--i-wood) 0 .06em, var(--i-bone) .06em .68em, var(--i-wood) .68em .74em); transition: transform .32s cubic-bezier(.3, 1.2, .4, 1); }
+.matchbox:is(:hover, :focus-visible) .label { transform: translateX(-9%) rotate(-1.2deg); } .matchbox:is(:hover, :focus-visible) .tray { transform: translateX(15%) rotate(-1.2deg); }
+.mb-linux { --face: var(--i-yellow); --ray: color-mix(in oklab, var(--i-yellow) 72%, var(--i-white)); } .mb-golang { --face: var(--i-blue); --ray: color-mix(in oklab, var(--i-blue) 82%, var(--i-white)); }
+.mb-docker, .mb-terraform { --face: color-mix(in oklab, var(--i-yellow) 26%, var(--i-white)); --ray: color-mix(in oklab, var(--i-yellow) 60%, var(--i-white)); } .mb-nomad, .mb-python, .mb-misc { --face: var(--i-red); --ray: color-mix(in oklab, var(--i-red) 80%, var(--i-yellow)); }
+.mb-aws, .mb-ansible { --face: var(--i-blue); --ray: color-mix(in oklab, var(--i-blue) 82%, var(--i-white)); } .mb-k8s, .mb-gitlab { --face: var(--i-green); --ray: color-mix(in oklab, var(--i-green) 82%, var(--i-yellow)); }
+.mb-shell, .mb-clickhouse { --face: var(--i-navy); --ray: var(--i-navy-lit); } .mb-postgres { --face: var(--i-yellow); --ray: color-mix(in oklab, var(--i-yellow) 78%, var(--i-red)); }
+:is(.mb-linux, .mb-docker, .mb-terraform, .mb-postgres) small { color: var(--i-key); }
+
+/* ------------------------------------------------------------------ cassettes */
+.cassette { position: relative; --shell: #3b3a4c; --trap: #504f63; --card: var(--i-white); --band: var(--i-red); --band2: var(--i-yellow); container-type: inline-size; }
+.cassette svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(.24em .3em 0 color-mix(in oklab, var(--i-key) 32%, transparent)); }
+.cassette b { position: absolute; left: 7.5%; right: 7.5%; top: 9%; height: 30%; display: grid; place-items: center; font: 700 6.2cqi/1.12 var(--sign); text-align: center; text-wrap: balance; color: var(--i-key); }
+.cassette a { color: inherit; text-decoration: none; } .cassette a::after { content: ""; position: absolute; inset: -24% -9% -170%; } .cassette a:hover { background: none; color: var(--i-red-dark); }
+.reel { transform-box: fill-box; } .cassette:has(a):is(:hover, :focus-within) .reel > * { animation: reel 1.6s linear infinite; } @keyframes reel { to { transform: rotate(-360deg); } }
+.c1 { --shell: var(--i-white); --trap: var(--i-bone); --band: var(--i-blue); --band2: var(--i-glass); --card: var(--i-bone); } .c2 { --band: var(--i-green); --band2: var(--i-leaf-lit); } .c3 { --shell: var(--i-red); --trap: var(--i-red-dark); --band: var(--i-key); --band2: var(--i-slate); }
+.c4 { --shell: var(--i-navy); --trap: var(--i-navy-dark); --band: var(--i-pink); --band2: var(--i-yellow); } .c5 { --shell: var(--i-yellow); --trap: var(--i-yellow-dark); --band: var(--i-red); --band2: var(--i-blue); }

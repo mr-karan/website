@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | {{ super() }}{% endblock title %}
+{% block region %}city{% endblock region %}
+{% block seed %}5{% endblock seed %}
+{% block kind %}talks{% endblock kind %}
+{% block styles %}<link rel="stylesheet" href="{{ get_url(path="styles/things.css", cachebust=true) }}"><link rel="stylesheet" href="{{ get_url(path="styles/talks.css", cachebust=true) }}">{% endblock styles %}
+{% block lettering %}<h1 class="painted" data-paint>{{ page.title }}</h1>{% endblock lettering %}
+
+{% block main %}
+{{ page.content | safe }}
+<div class="tarp lit">
+  <ul class="tapes">
+    {%- for t in page.extra.talks %}
+    <li>
+      {{<cassette talk={t} tint={loop.index0} />}}
+      <p><b>{{ t.year }}</b> {% if t.at_url is defined %}<a href="{{ t.at_url }}">{{ t.at }}</a>{% else %}{{ t.at }}{% endif %}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+</div>
+{% endblock main %}

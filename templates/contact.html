@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | {{ super() }}{% endblock title %}
+{% block region %}ghats{% endblock region %}
+{% block seed %}13{% endblock seed %}
+{% block kind %}contact{% endblock kind %}
+{% block styles %}<link rel="stylesheet" href="{{ get_url(path="styles/contact.css", cachebust=true) }}">{% endblock styles %}
+{% block lettering %}<h1 class="painted" data-paint>{{ page.title }}</h1>{% endblock lettering %}
+
+{% block main %}
+<div class="desk">
+  <div class="inland">
+    <div class="face">
+      <p class="head" aria-hidden="true"><b>Inland Letter Card</b></p>
+      <svg class="stamp" viewBox="0 0 150 176" aria-hidden="true">
+        <path class="paper" d="M0 0h150v176H0z"/>
+        <path fill="var(--sky-1)" d="M13 13h124v104H13z"/><circle cx="104" cy="44" r="15" fill="var(--i-yellow)"/><path fill="var(--i-slate)" d="M13 96 44 54l20 26 24-36 49 58v18H13z"/><path fill="var(--i-white)" d="M44 54l12 16-9 1-7-5-6 5zM88 44l15 18-11-1-6 6-7-7z"/><path fill="var(--i-leaf)" d="M13 100q34-14 62-3t62-2v24H13z"/>
+        <path fill="var(--i-key)" opacity=".75" d="M13 116h124v12H13z"/><svg x="26" y="74" width="98" height="52" viewBox="0 0 660 330"><use href="#car" width="660" height="332"/></svg>
+        <text x="16" y="153">India</text><text x="134" y="153" text-anchor="end">2.50</text>
+      </svg>
+      <svg class="cancel" viewBox="0 0 260 110" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="55" cy="55" r="50"/><circle cx="55" cy="55" r="33"/><path d="M108 28q18-9 36 0t36 0 36 0 36 0M112 46q18-9 36 0t36 0 36 0 32 0M112 64q18-9 36 0t36 0 36 0 32 0M108 82q18-9 36 0t36 0 36 0 36 0"/></g><text x="55" y="52" text-anchor="middle">Bengaluru</text><text x="55" y="66" text-anchor="middle">{{ now() | date(format="%Y") }}</text></svg>
+      <div class="hand">{{ page.content | safe }}</div>
+    </div>
+  </div>
+  <div class="kiosk lit" aria-hidden="true">
+    {% include "art/booth.html" %}
+    <p class="pco">STD ISD PCO</p>
+    <p class="notice">Phone out of order</p>
+  </div>
+</div>
+{% endblock main %}

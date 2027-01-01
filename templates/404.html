@@ -1,8 +1,20 @@
 {% extends "base.html" %}
 
-{% block title %}404{% endblock %}
+{% block title %}404 | {{ super() }}{% endblock title %}
+{% block region %}ladakh{% endblock region %}
+{% block seed %}21{% endblock seed %}
+{% block kind %}lost{% endblock kind %}
+{% block styles %}<link rel="stylesheet" href="{{ get_url(path="styles/lost.css", cachebust=true) }}">{% endblock styles %}
+{% block lettering %}<h1 class="painted" data-paint="404"><span class="unseen">404: </span>There is no road here</h1>{% endblock lettering %}
 
 {% block main %}
-  <h1>404</h1>
-  <h2>Page not found 😔</h2>
-{% endblock %}
+<div class="closed lit">
+  <p class="sign">There is no road here</p>
+  <ul>
+    <li><a href="{{ config.base_url | safe }}">Home</a></li>
+    <li><a href="{{ get_url(path="@/posts/_index.md") }}">Posts</a></li>
+    <li><a href="{{ get_url(path="@/tils/_index.md") }}">TIL</a></li>
+    <li><a href="{{ get_url(path="@/travel/_index.md") }}">Travel</a></li>
+  </ul>
+</div>
+{% endblock main %}

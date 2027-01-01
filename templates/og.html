@@ -26,7 +26,7 @@
     {% set og_description = page.description -%}
     {% set og_url = page.permalink -%}
     {% set og_image_alt = page.title -%}
-    {# Use custom og_preview_img if set, otherwise fall back to auto-generated image #}
+    {# Use custom og_preview_img if set, then a trip's own photo, then the card made for each post #}
     {% if page.extra.og_preview_img -%}
         {% set og_image = page.extra.og_preview_img | trim_start(pat="/") -%}
         {% if page.extra.og_image_alt -%}
@@ -41,16 +41,40 @@
         {% if page.extra.og_image_type -%}
             {% set og_image_type = page.extra.og_image_type -%}
         {% endif -%}
-    {% else -%}
+    {% elif page.extra.photo is defined -%}
+        {% set photo = resize_image(path=page.extra.photo, width=1200, height=630, op="fill", format="jpg", quality=82) -%}
+        {% set og_image = photo.url | replace(from=config.base_url, to="") | trim_start(pat="/") -%}
+        {% set og_image_width = 1200 -%}
+        {% set og_image_height = 630 -%}
+        {% set og_image_type = "image/jpeg" -%}
+    {% elif page.path is starting_with(pat="/posts/") and get_image_metadata(path="static/images/og/" ~ page.slug ~ ".png", allow_missing=true) -%}
         {% set og_image = "images/og/" ~ page.slug ~ ".png" -%}
         {% set og_image_width = 1200 -%}
         {% set og_image_height = 630 -%}
         {% set og_image_type = "image/png" -%}
     {% endif -%}
-    {% set twitter_card = "summary_large_image" -%}
+{% elif current_url is defined and current_url != config.base_url -%}
+    {# Sections and tags are shared as themselves, not as the home page #}
+    {% set og_url = current_url -%}
+    {% if section is defined and section.title -%}
+        {% set og_title = section.title -%}
+    {% elif term is defined -%}
+        {% set og_title = term.name -%}
+    {% elif taxonomy is defined -%}
+        {% set og_title = "Tags" -%}
+    {% endif -%}
 {% endif -%}
+{# Everything else shares one card, as does a post whose own card isn't made yet. scripts/generate_og_images.py makes both. #}
+{% if not og_image -%}
+    {% set og_image = "images/og/site.png" -%}
+    {% set og_image_alt = "A navy Jimny on the road out of Bengaluru at dusk, printed from woodblocks" -%}
+    {% set og_image_width = 1200 -%}
+    {% set og_image_height = 630 -%}
+    {% set og_image_type = "image/png" -%}
+{% endif -%}
+{% set twitter_card = "summary_large_image" -%}
 
-<meta name="title" content="{% if page and page.title %}{{ page.title }}{% else %}{{ config.title }}{% endif %}">
+<meta name="title" content="{{ og_title }}">
 {% if og_description -%}
 <meta name="description" content="{{ og_description }}">
 {% endif -%}

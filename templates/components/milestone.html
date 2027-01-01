@@ -1,0 +1,8 @@
+{# A page as a milestone. One word is a metre; the cap says how long the road is. #}
+{% component milestone(page: map, when: string = "%-d %B") -%}
+{%- set km = page.word_count / 1000 -%}
+<li class="stop" data-m="{{ page.word_count }}">
+  <span class="stone {% if km >= 1.5 %}long{% elif km >= 0.7 %}mid{% else %}short{% endif %}" aria-hidden="true"><b>{{ km | round(precision=1) }}</b><i>km</i></span>
+  <span class="what"><a href="{{ page.permalink }}">{{ page.title | replace(from="->", to="-⁠>") }}</a><span class="when"><time datetime="{{ page.date | date(format="%Y-%m-%d") }}">{{ page.date | date(format=when) }}</time>{% if page.draft %} <span class="draft">Draft</span>{% endif %}</span></span>
+</li>
+{%- endcomponent milestone %}

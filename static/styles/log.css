@@ -1,0 +1,39 @@
+/* The archive and every tag: posts as milestones on one winding road. */
+.long { --cap: var(--i-yellow); } .mid { --cap: var(--i-green); } .short { --cap: #e0762f; }
+.cap { display: inline-block; width: 1.1em; height: .74em; border: 2.5px solid var(--i-key); border-radius: 1em 1em 0 0; vertical-align: -.02em; background: var(--cap); }
+[data-light="night"] .short { --cap: #8a4a2c; }
+
+.archive .sheet { z-index: 1; } .archive .tailgate { margin-top: 0; } html:not(.js) .stops { --x: -60px; }
+.log { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding: 0 var(--gap) 90px; }
+.lane { position: absolute; left: var(--gap); top: 0; display: block; max-width: none; overflow: visible; pointer-events: none; }
+.way path { fill: none; }
+.verge { stroke: color-mix(in oklab, var(--i-leaf) 34%, var(--paper)); stroke-width: 158; } .kerb { stroke: var(--i-white); stroke-width: 112; }
+.tar { stroke: color-mix(in oklab, var(--i-key) 62%, var(--i-slate)); stroke-width: 104; } .line { stroke: var(--i-yellow); stroke-width: 4; stroke-dasharray: 40 34; }
+.beam { opacity: var(--lamp, 0); fill: #ffd98a; } .beam path { opacity: .32; } .beam path + path { opacity: .38; }
+
+.stops { position: relative; min-width: 0; } .stops ol { list-style: none; margin: 0; padding: 0; }
+.stop, .intro { margin-left: calc(var(--x, 180px) + 86px); max-width: 540px; }
+.intro { padding: clamp(34px, 6svh, 60px) 0 20px; } .intro p { margin: 0; }
+.year { margin: 0; height: 250px; display: grid; align-items: center; }
+.year span { justify-self: start; margin-left: calc(var(--x, 180px) + 86px); font: 400 2.6rem/1 var(--brush); } .js .year span { opacity: 0; }
+.tar-year { font: 700 38px/1 var(--sign); font-stretch: 84%; letter-spacing: .02em; fill: var(--i-white); text-anchor: middle; dominant-baseline: central; }
+
+.stop { position: relative; display: flex; align-items: center; gap: 20px; min-height: 94px; }
+.stone { position: relative; flex: none; width: 54px; height: 66px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 5px; border: 3px solid var(--i-key); border-radius: 26px 26px 0 0; background: linear-gradient(var(--cap) 0 25px, var(--i-key) 25px 28px, transparent 28px), linear-gradient(90deg, var(--i-white) 0 78%, var(--i-stone) 0); color: var(--i-key); font: 800 17px/1 var(--sign); font-variant-numeric: tabular-nums; transform-origin: 50% 100%; transition: rotate .3s cubic-bezier(.3, 2.4, .5, 1); }
+.stone::after { content: ""; position: absolute; left: -13px; right: -13px; bottom: -8px; height: 9px; border-radius: 50%; background: var(--i-key); opacity: .2; z-index: -1; }
+.stone i { font: 700 10px/1 var(--sign); } .stop:hover .stone { rotate: 5deg; }
+.what { display: grid; gap: .12em; } .what a { font: 700 1.16em/1.2 var(--read); text-decoration-color: transparent; text-wrap: balance; justify-self: start; } .what a::after { content: ""; position: absolute; inset: 4px 0; }
+.when { font: 500 .84em/1.2 var(--sign); color: var(--soft); } .when .draft { margin-left: .5em; }
+
+.window { position: sticky; top: calc(50vh - 262px); justify-self: end; align-self: start; display: none; width: 400px; margin: 44px 0 0; }
+.glass { position: relative; height: 440px; overflow: hidden; border: 15px solid #17162b; border-radius: 34px 92px 30px 26px; box-shadow: 0 0 0 5px var(--i-navy), 0 0 0 8px var(--i-key), inset 0 0 0 3px #3a3950; background: linear-gradient(var(--sky-0), var(--sky-2) 60%, var(--sky-3)); }
+.glass::after { content: ""; position: absolute; inset: 0; background: linear-gradient(112deg, transparent 22%, #ffffff24 22% 31%, transparent 31% 35%, #ffffff18 35% 38%, transparent 38%); pointer-events: none; } .glass .print { position: absolute; inset: 0; width: 100%; height: 100%; }
+.window .now { margin: 22px 0 0; font: 700 1.1rem/1.2 var(--sign); text-align: center; }
+
+@media (min-width: 1181px) { .log { grid-template-columns: minmax(0, 1fr) 400px; column-gap: 30px; } .js .window { display: block; } .stop { max-width: 500px; } }
+@media (max-width: 760px) {
+  .lane { left: 6px; } .verge { stroke-width: 62; } .kerb { stroke-width: 45; } .tar { stroke-width: 41; } .line { stroke-width: 2.6; stroke-dasharray: 22 20; } .scenery { display: none; }
+  .log { padding: 0 20px 60px 6px; } .stop, .intro { margin-left: 78px; }
+  .year { height: 108px; } .js .year span { margin-left: 78px; opacity: 1; font-size: 2.2rem; } .tar-year { display: none; }
+  .stop { gap: 14px; min-height: 86px; } .stone { width: 46px; height: 58px; font-size: 15px; background: linear-gradient(var(--cap) 0 21px, var(--i-key) 21px 24px, transparent 24px), linear-gradient(90deg, var(--i-white) 0 78%, var(--i-stone) 0); }
+}

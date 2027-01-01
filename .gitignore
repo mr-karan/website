@@ -2,3 +2,5 @@ public
 *.env
 .aider*
 .env
+static/processed_images
+__pycache__

@@ -1,0 +1,36 @@
+/* A post: the print, its margin, the road, the words, and a fingerpost at the end. */
+.ride { position: relative; display: grid; grid-template-columns: minmax(0, 35em); padding: 0 max(var(--gap), 6vw); }
+.margin { display: flex; align-items: center; gap: .4em 1.6em; flex-wrap: wrap; min-height: 58px; padding: .5em 84px 0 0; margin-bottom: clamp(26px, 4.6svh, 52px); font: 500 1.04rem/1.35 var(--sign); }
+.margin p { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .2em .9em; }
+.when time { font-weight: 700; } .when span:not(.draft) { color: var(--soft); }
+.tags a { text-decoration-thickness: .09em; }
+.seal { position: absolute; right: var(--gap); top: -30px; rotate: 3deg; }
+.roadside { display: none; }
+@media (min-width: 1181px) {
+  .ride { grid-template-columns: 250px minmax(0, 35em); column-gap: clamp(24px, 4vw, 76px); justify-content: center; padding-inline: var(--gap); }
+  .roadside { display: block; grid-row: 1 / span 3; margin-top: -4px; contain: size; }
+  .strip { display: none; }
+}
+.lane { display: block; overflow: visible; }
+.way path { fill: none; stroke-linecap: butt; }
+.verge { stroke: color-mix(in oklab, var(--i-sand) 34%, var(--paper)); stroke-width: 84; } [data-region="ghats"] .verge, [data-region="hills"] .verge { stroke: color-mix(in oklab, var(--i-leaf) 38%, var(--paper)); }
+.kerb { stroke: var(--i-white); stroke-width: 50; } .tar { stroke: color-mix(in oklab, var(--i-key) 62%, var(--i-slate)); stroke-width: 45; } .line { stroke: var(--i-yellow); stroke-width: 2.8; stroke-dasharray: 24 21; }
+.stones .shadow { fill: var(--i-key); opacity: .22; } .stones text { text-anchor: middle; fill: var(--i-key); font-family: var(--sign); } .num { font-size: 15px; font-weight: 800; } .unit { font-size: 9.5px; font-weight: 700; }
+.beam { opacity: var(--lamp, 0); fill: #ffd98a; } .beam path { opacity: .32; } .beam path + path { opacity: .38; }
+
+.strip { position: fixed; z-index: 4; inset: auto 0 0; height: 24px; background: repeating-linear-gradient(90deg, #f1ead8 0 22px, transparent 22px 44px) 0 50% / 44px 2.5px repeat-x, #3a3a54; border-top: 2.5px solid #f3c14b; transform: translateY(70px); transition: transform .3s; }
+.strip.up { transform: none; } .strip svg { position: absolute; width: 74px; bottom: 3px; left: calc((100% - 82px) * var(--p, 0) + 4px); overflow: visible; }
+
+.fingerpost { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 78px 0 0; padding: 0 0 150px; align-items: start; }
+.fingerpost::before { content: ""; position: absolute; left: calc(50% - 11px); top: -30px; bottom: 62px; width: 22px; background: linear-gradient(90deg, var(--i-white) 0 62%, var(--i-stone) 62%); border: 2.5px solid var(--i-key); border-radius: 11px 11px 0 0; }
+.fingerpost::after { content: ""; position: absolute; left: calc(50% - 130px); bottom: 42px; width: 260px; height: 24px; background: var(--i-key); opacity: .2; border-radius: 50%; }
+.arm { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; gap: .3em; min-height: 112px; color: #1b1a3a; font: 700 1.16rem/1.16 var(--sign); text-decoration: none; text-wrap: balance; background: #1b1a3a; clip-path: var(--arrow); isolation: isolate; transition: translate .25s cubic-bezier(.3, 1.6, .5, 1); }
+.arm::before { content: ""; position: absolute; z-index: -1; inset: 0; background: #f6c23c; clip-path: var(--face); }
+.arm small { font: 600 .92rem/1 var(--sign); } .arm:hover { background: #1b1a3a; color: #1b1a3a; }
+.back { --arrow: polygon(0 50%, 46px 0, 100% 0, 100% 100%, 46px 100%); --face: polygon(5px 50%, 48px 4px, calc(100% - 4px) 4px, calc(100% - 4px) calc(100% - 4px), 48px calc(100% - 4px)); padding: 14px 26px 14px 60px; margin-right: -14px; } .back:hover { translate: -8px 0; }
+.on { --arrow: polygon(100% 50%, calc(100% - 46px) 0, 0 0, 0 100%, calc(100% - 46px) 100%); --face: polygon(calc(100% - 5px) 50%, calc(100% - 48px) 4px, 4px 4px, 4px calc(100% - 4px), calc(100% - 48px) calc(100% - 4px)); padding: 14px 60px 14px 26px; margin: 92px 0 0 -14px; grid-column: 2; text-align: right; align-items: flex-end; } .on:hover { translate: 8px 0; }
+@media (max-width: 760px) {
+  .margin { padding-right: 90px; } .seal { width: 48px; height: 48px; top: -26px; right: 20px; }
+  .fingerpost { grid-template-columns: 1fr; padding-bottom: 96px; } .back { margin: 0 34px 0 0; } .on { margin: 16px 0 0 34px; grid-column: 1; }
+}
+.tailgate { margin-top: 0; }

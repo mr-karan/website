@@ -1,0 +1,22 @@
+{# Pages as milestones on one winding road, newest first. Drawn by js/log.js. #}
+{% component archive(pages: array, intro: string) -%}
+{%- set years = pages | group_by(attribute="year") %}
+{%- set order = [p.year for p in pages] | unique | sort | reverse %}
+<div class="log">
+  {% include "art/roadside.html" %}
+  <div class="stops">
+    <div class="intro">
+      <p>{{ intro | safe }} Every stone gives the length of the road at one metre a word: <span class="cap short"></span> is a short walk, <span class="cap mid"></span> a decent drive, <span class="cap long"></span> a long haul.</p>
+    </div>
+    {%- for y in order %}
+    <h2 class="year" id="y{{ y }}"><span>{{ y }}</span></h2>
+    <ol>
+      {%- for p in years[y] %}
+      {{<milestone page={p} />}}
+      {%- endfor %}
+    </ol>
+    {%- endfor %}
+  </div>
+  <aside class="window" data-seed="31" aria-hidden="true"><div class="glass"><canvas class="print"></canvas></div><p class="now"></p></aside>
+</div>
+{%- endcomponent archive %}

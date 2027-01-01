@@ -1,0 +1,21 @@
+<div class="bar">
+  <a class="home" href="{{ config.base_url | safe }}">{{ config.title }}</a>
+  <button class="menu" type="button" popovertarget="nav" aria-label="Menu"><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M2 3h22M2 10h22M2 17h22"/></svg></button>
+  <nav id="nav" popover aria-label="Main">
+    {%- for item in config.extra.main_menu %}
+    {%- set url = item.url if item.url is matching(pat="https?://") else get_url(path=item.url) %}
+    <a href="{{ url | safe }}"{% if current_url is defined and current_url is starting_with(pat=url) %} aria-current="page"{% endif %}><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#nav-{{ item.name | slugify }}"/></svg><span>{{ item.name }}</span></a>
+    {%- endfor %}
+  </nav>
+  <div class="dial" role="group" aria-label="Hour of the day">
+    <div class="sky">
+      <svg viewBox="0 0 160 44" aria-hidden="true">
+        <path class="ground" d="M2 22H158"/>
+        <path class="path" d="M10 38C31 38 45 6 80 6S129 38 150 38"/>
+        <g class="disc"><circle class="glow" r="13"/><circle class="face" r="7.5"/><path class="bite" d="M-1.5-7.3a7.5 7.5 0 1 1-6 11.4A6.4 6.4 0 0 0-1.5-7.3z"/></g>
+      </svg>
+      <input type="range" min="0" max="23.95" step="0.05" value="12" aria-label="Drag the sun to change the hour">
+    </div>
+    <button type="button" class="now" title="Back to the time in Bengaluru"><b>12:00</b> <span>Bengaluru</span></button>
+  </div>
+</div>

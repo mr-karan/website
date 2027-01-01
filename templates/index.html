@@ -1,7 +1,127 @@
 {% extends "base.html" %}
 
-{% block main %}
-  <main>
-    {{ section.content | safe }}
-  </main>
-{% endblock %}
+{% block kind %}home{% endblock kind %}
+{% block styles %}<link rel="stylesheet" href="{{ get_url(path="styles/things.css", cachebust=true) }}"><link rel="stylesheet" href="{{ get_url(path="styles/home.css", cachebust=true) }}">{% endblock styles %}
+{% block scripts %}<script type="module" src="{{ get_url(path="js/drive.js", cachebust=true) }}"></script>{% endblock scripts %}
+
+{% block sheet %}
+{% include "art/labels.html" %}
+{%- set posts = get_section(path="posts/_index.md") %}
+{%- set published = [p for p in posts.pages if not p.draft] %}
+<div class="drive">
+  <div class="stage">
+    <div class="scene">
+      <canvas class="print" aria-hidden="true"></canvas>
+      {% include "partials/bar.html" %}
+      <div class="hello">
+        <h1 class="painted" data-paint>{{ config.title }}</h1>
+        <p class="how"><span class="wide">Scroll to drive north. Drag the sun to change the hour.</span></p>
+      </div>
+      <button class="jimny" type="button" data-horn aria-label="Sound the horn">{% include "art/jimny.html" %}</button>
+    </div>
+
+    <div class="verge">
+      <svg class="wires" aria-hidden="true"><defs><pattern id="line" width="620" height="420" patternUnits="userSpaceOnUse"><path class="wire" d="M-310 22Q0 108 310 22Q620 108 930 22M-310 52Q0 132 310 52Q620 132 930 52"/><path class="pole" d="M304 24h12v396h-12z"/><path class="arm" d="M270 32h80v7h-80zM276 60h68v6h-68z"/><g class="cup"><path d="M274 20h8v12h-8zM338 20h8v12h-8zM280 50h7v10h-7zM333 50h7v10h-7z"/></g></pattern></defs><rect width="100%" height="420" fill="url(#line)"/></svg>
+
+      <section class="place hoarding lit" style="--at:96;--w:612">
+        <div class="lamps" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="board">
+          {%- set me = resize_image(path="static/images/website/profile.png", width=612, height=612, op="fit", format="webp", quality=84) %}
+          <div class="star"><img src="{{ me.url }}" alt="Karan Sharma" width="612" height="612"></div>
+          <div class="say"><h2>Hello</h2>{{ section.content | safe }}</div>
+        </div>
+        <div class="truss" aria-hidden="true"></div>
+      </section>
+
+      <section class="place highway lit" style="--at:1430;--w:760">
+        <div class="board">
+          <h2><a href="{{ get_url(path="@/posts/_index.md") }}">Latest posts</a></h2>
+          <ol>
+            {%- for p in published[:5] %}
+            <li><a href="{{ p.permalink }}">{{ p.title }}</a><span>{{ (p.word_count / 1000) | round(precision=1) }}<small> km</small></span></li>
+            {%- endfor %}
+          </ol>
+          <p>One word is one metre.</p>
+        </div>
+      </section>
+
+      <section class="place wall lit" style="--at:2970;--w:900">
+        <h2>Featured</h2>
+        <div class="enamels">
+          {%- for path in section.extra.featured %}{% set p = get_page(path=path) %}{% set brand = <brand_of page={p} /> %}
+          <a class="enamel" href="{{ p.permalink }}">{{<emblem brand={brand} />}}<b>{{ p.title }}</b></a>
+          {%- endfor %}
+        </div>
+      </section>
+      <section class="place stall lit" style="--at:4190;--w:690">
+        <h2><a href="{{ get_url(path="@/tils/_index.md") }}">Today I learned</a></h2>
+        <div class="awning" aria-hidden="true"></div>
+        <div class="shelf">
+          {%- set tils = get_section(path="tils/_index.md") %}
+          {%- for p in tils.pages[:6] %}
+          {{<matchbox page={p} />}}
+          {%- endfor %}
+        </div>
+        <svg class="counter" viewBox="0 0 690 112" aria-hidden="true"><g stroke="var(--i-key)" stroke-width="2.6" stroke-linejoin="round"><path fill="var(--i-wood)" d="M2 28h686v13H2z"/><path fill="var(--i-wood-dark)" d="M12 41h666v71H12z"/><path fill="var(--i-wood)" d="M34 54h190v46H34zM250 54h190v46H250zM466 54h190v46H466z"/><g id="jar"><path fill="var(--i-glass)" opacity=".8" d="M60 28V6h40v22z"/><path fill="var(--i-red)" d="M57 0h46v7H57z"/></g><use href="#jar" x="54"/><use href="#jar" x="432"/><use href="#jar" x="486"/></g><g fill="var(--i-pink)"><circle cx="69" cy="22" r="5"/><circle cx="80" cy="22" r="5"/><circle cx="91" cy="22" r="5"/><circle cx="75" cy="14" r="5"/><circle cx="86" cy="14" r="5"/></g><g fill="var(--i-yellow)"><circle cx="123" cy="22" r="5"/><circle cx="134" cy="22" r="5"/><circle cx="145" cy="22" r="5"/><circle cx="129" cy="14" r="5"/></g><g fill="var(--i-leaf-lit)"><circle cx="501" cy="22" r="5"/><circle cx="512" cy="22" r="5"/><circle cx="523" cy="22" r="5"/></g><g fill="var(--i-red)"><circle cx="555" cy="22" r="5"/><circle cx="566" cy="22" r="5"/><circle cx="577" cy="22" r="5"/><circle cx="561" cy="14" r="5"/><circle cx="572" cy="14" r="5"/></g></svg>
+      </section>
+
+      {%- set data = load_data(path="content/projects/data.toml", format="toml") %}
+      <section class="place dhaba lit" style="--at:5670;--w:900">
+        {% include "art/dhaba.html" %}
+        <h2><a href="{{ get_url(path="@/services.md") }}">Services</a></h2>
+        <div class="menu-board">
+          <ul>
+            {%- set services = get_page(path="services.md") %}
+            {%- for s in services.extra.services %}
+            <li><a href="{{ s.url }}">{{ s.name }}</a><span>{{ s.price | default(value="free") }}</span></li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </section>
+
+      <section class="place cart lit" style="--at:6970;--w:760">
+        {% include "art/cart.html" %}
+        <h2><a href="{{ get_url(path="@/talks.md") }}">Talks</a></h2>
+        <div class="rack">
+          {%- set talks = get_page(path="talks.md") %}
+          {%- for t in talks.extra.talks[:3] %}
+          {{<cassette talk={t} tint={loop.index0} />}}
+          {%- endfor %}
+        </div>
+      </section>
+
+      <section class="place lookout lit" style="--at:8370;--w:820">
+        {%- set busy = [p for p in data.project if p.commits >= 10 and p.archived is not defined] %}
+        <div class="board">
+          <h2><a href="{{ get_url(path="@/projects/_index.md") }}">Projects</a></h2>
+          <ol style="--top:{{ busy[0].stars }}">
+            {%- for p in busy[:5] %}
+            <li style="--m:{{ p.stars }}"><a href="{{ p.links[0].url }}">{{ p.name }}</a><span>{{ p.stars | num_format }} m</span></li>
+            {%- endfor %}
+          </ol>
+          <p>One star is one metre above sea level.</p>
+        </div>
+        {% include "art/viewer.html" %}
+      </section>
+
+      <section class="place booth lit" style="--at:9770;--w:470">
+        {% include "art/booth.html" %}
+        <h2>STD ISD PCO</h2>
+        <p class="notice">Phone out of order</p>
+        <p class="post"><a href="{{ get_url(path="@/contact.md") }}">Write to me instead</a></p>
+      </section>
+
+      <section class="place line lit" style="--at:11090;--w:980">
+        <h2><a href="{{ get_url(path="@/travel/_index.md") }}">Travel</a></h2>
+        <div class="rope">
+          {%- set travel = get_section(path="travel/_index.md") %}
+          {%- for p in travel.pages %}
+          {%- set photo = resize_image(path=p.extra.photo, width=560, height=430, op="fill", format="webp", quality=78) %}
+          <a href="{{ p.permalink }}"><img src="{{ photo.url }}" width="560" height="430" alt="" loading="lazy"><b>{{ p.title }}</b></a>
+          {%- endfor %}
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock sheet %}

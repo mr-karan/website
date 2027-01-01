@@ -1,0 +1,31 @@
+{# A TIL as a matchbox. Its tags pick the label, the most particular one first. #}
+{% component brand_of(page: map) -%}
+{%- set tags = page.taxonomies.tags | default(value=[]) | join(sep=",") | lower -%}
+{%- if tags is containing(pat="nomad") -%}nomad
+{%- elif tags is containing(pat="clickhouse") -%}clickhouse
+{%- elif tags is containing(pat="postgres") -%}postgres
+{%- elif tags is containing(pat="kubernetes") -%}k8s
+{%- elif tags is containing(pat="terraform") -%}terraform
+{%- elif tags is containing(pat="ansible") -%}ansible
+{%- elif tags is containing(pat="docker") -%}docker
+{%- elif tags is matching(pat="(^|,)(golang|go)(,|$)") -%}golang
+{%- elif tags is containing(pat="python") -%}python
+{%- elif tags is matching(pat="(^|,)(gitlab|git)(,|$)") -%}gitlab
+{%- elif tags is containing(pat="shell") -%}shell
+{%- elif tags is containing(pat="aws") -%}aws
+{%- elif tags is containing(pat="linux") -%}linux
+{%- else -%}misc
+{%- endif -%}
+{%- endcomponent brand_of %}
+
+{% component emblem(brand: string) -%}
+<svg class="emblem" viewBox="0 0 120 100" aria-hidden="true"><use href="#rays" x="-20" y="-10" width="160" height="120"/><use href="#mb-{{ brand }}" width="120" height="100"/></svg>
+{%- endcomponent emblem %}
+
+{% component matchbox(page: map) -%}
+{%- set brand = <brand_of page={page} /> -%}
+<a class="matchbox mb-{{ brand }}" href="{{ page.permalink }}">
+  <span class="tray" aria-hidden="true"></span>
+  <span class="label">{{<emblem brand={brand} />}}<b>{{ page.title }}</b><small>Average contents {{ page.content | striptags | split(pat=" ") | length }} words</small></span>
+</a>
+{%- endcomponent matchbox %}

@@ -1,69 +1,34 @@
 {% extends "base.html" %}
 
-{% block title %}{{ section.title }} | {{ super() }}{% endblock %}
+{% block title %}{{ section.title }} | {{ super() }}{% endblock title %}
+{% block region %}range{% endblock region %}
+{% block seed %}3{% endblock seed %}
+{% block kind %}range{% endblock kind %}
+{% block sheet_data %}data-own{% endblock sheet_data %}
+{% block styles %}<link rel="stylesheet" href="{{ get_url(path="styles/projects.css", cachebust=true) }}">{% endblock styles %}
+{% block scripts %}<script type="module" src="{{ get_url(path="js/range.js", cachebust=true) }}"></script>{% endblock scripts %}
+{% block lettering %}<h1 class="painted" data-paint>{{ section.title }}</h1>{% endblock lettering %}
 
 {% block main %}
-<div class="section-header">
-  <h1>Projects</h1>
-  <p class="section-description">A collection of open source tools and experiments. For everything else, visit <a href="https://github.com/mr-karan" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+{%- set data = load_data(path="content/projects/data.toml", format="toml") %}
+{%- set low = [p for p in data.project if p.stars < 10] | sort(attribute="commits") | reverse %}
+<div class="intro">
+  <p>{{ data.project | length }} open source projects, drawn at one metre a star. Everything else is on <a href="https://github.com/mr-karan">GitHub</a>.</p>
 </div>
-
-{% set data = load_data(path="content/projects/data.toml", format="toml") %}
-{% set highlighted_names = ["logchef", "doggo", "swiggy-analytics", "barreldb", "monkeybeat", "nomad-events-sink", "calert"] %}
-
-<section class="projects-section">
-  <h2>Featured</h2>
-  <div class="projects-grid">
-    {% for proj in data.project %}
-      {% if proj.name in highlighted_names %}
-      <article class="project-card featured">
-        <div class="project-header">
-          <h3 class="project-name">{{ proj.name }}</h3>
-          {% if proj.stars %}
-          <span class="project-stars">{{ proj.stars }}</span>
-          {% endif %}
-        </div>
-        <p class="project-desc">{{ proj.description }}</p>
-        <div class="project-footer">
-          {% if proj.language %}
-          <span class="project-lang">{{ proj.language }}</span>
-          {% endif %}
-          <div class="project-links">
-            {% for link in proj.links -%}
-            <a href="{{ link.url }}" target="_blank" rel='noreferrer noopener'>{{ link.name }}</a>
-            {% endfor %}
-          </div>
-        </div>
-      </article>
-      {% endif %}
-    {% endfor %}
-  </div>
-
-  <h2>All Projects</h2>
-  <div class="projects-grid compact">
-    {% for proj in data.project %}
-      {% if proj.name not in highlighted_names %}
-      <article class="project-card">
-        <div class="project-header">
-          <h3 class="project-name">{{ proj.name }}</h3>
-          {% if proj.stars and proj.stars > 10 %}
-          <span class="project-stars">{{ proj.stars }}</span>
-          {% endif %}
-        </div>
-        <p class="project-desc">{{ proj.description }}</p>
-        <div class="project-footer">
-          {% if proj.language %}
-          <span class="project-lang">{{ proj.language }}</span>
-          {% endif %}
-          <div class="project-links">
-            {% for link in proj.links -%}
-            <a href="{{ link.url }}" target="_blank" rel='noreferrer noopener'>{{ link.name }}</a>
-            {% endfor %}
-          </div>
-        </div>
-      </article>
-      {% endif %}
-    {% endfor %}
-  </div>
+<section class="band snow">
+  <h2>1,000 m</h2>
+  <ul>{% for p in data.project %}{% if p.stars >= 1000 %}{{<project p={p} />}}{% endif %}{% endfor %}</ul>
 </section>
-{% endblock %}
+<section class="band rock">
+  <h2>100 m</h2>
+  <ul>{% for p in data.project %}{% if p.stars < 1000 and p.stars >= 100 %}{{<project p={p} />}}{% endif %}{% endfor %}</ul>
+</section>
+<section class="band wood">
+  <h2>10 m</h2>
+  <ul>{% for p in data.project %}{% if p.stars < 100 and p.stars >= 10 %}{{<project p={p} />}}{% endif %}{% endfor %}</ul>
+</section>
+<section class="band sea">
+  <h2>Sea level</h2>
+  <ul>{% for p in low %}{{<project p={p} />}}{% endfor %}</ul>
+</section>
+{% endblock main %}

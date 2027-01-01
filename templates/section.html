@@ -1,45 +1,14 @@
 {% extends "base.html" %}
 
-{% block title %}{{ section.title }} | {{ super() }}{% endblock %}
+{% block title %}{{ section.title }} | {{ super() }}{% endblock title %}
+{% block region %}{{ section.extra.region | default(value="ghats") }}{% endblock region %}
+{% block seed %}4{% endblock seed %}
+{% block kind %}archive{% endblock kind %}
+{% block styles %}<link rel="stylesheet" href="{{ get_url(path="styles/log.css", cachebust=true) }}">{% endblock styles %}
+{% block scripts %}<script type="module" src="{{ get_url(path="js/log.js", cachebust=true) }}"></script>{% endblock scripts %}
+{% block lettering %}<h1 class="painted" data-paint>{{ section.title }}</h1>{% endblock lettering %}
 
 {% block main %}
-{%- if taxonomy is defined and taxonomy.term %}
-  <h3 style="margin-bottom:0">Filtering for "{{ section.title }}"</h3>
-  <small>
-    <a href="{{ get_url(path="@/blog/_index.md") }}">Remove filter</a>
-  </small>
-{%- else %}
-<div class="section-header">
-  <h1>{{ section.title }}</h1>
-  {% if section.description %}
-  <p class="section-description">{{ section.description | markdown | safe }}</p>
-  {% endif %}
-</div>
-{%- endif %}
-<ul class="blog-posts">
-  {% for page in section.pages %}
-    <li>
-      <span>
-        <time datetime='{{ page.date | date(format='%Y-%m-%dT%H:%M:%S%:z') }}' pubdate>
-          {{ page.date | date(format=config.extra.date_format) }}
-        </time>
-      </span>
-      <a href="{{ page.permalink }}">{{ page.title }}</a>{% if page.draft %}<span class="draft-tag">DRAFT</span>{% endif %}
-    </li>
-    {% else %}
-    <li>
-      No posts yet
-    </li>
-  {% endfor %}
-</ul>
-<div class="section-tags">
-  {% if section.title == "Travel" %}
-  {% set tags = get_taxonomy(kind="travel-tags") %}
-  {% else %}
-    {% set tags = get_taxonomy(kind="tags") %}
-  {% endif %}
-  {% for post in tags.items %}
-  <a href="{{ post.permalink }}" class="tag">#{{ post.name }}</a>
-  {% endfor %}
-</div>
-{% endblock %}
+{%- set intro = section.pages | length ~ " posts since " ~ section.pages[-1:][0].year ~ ". " ~ (section.description | default(value="") | markdown(inline=true)) ~ "." %}
+{{<archive pages={section.pages} intro={intro} />}}
+{% endblock main %}

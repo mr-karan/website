@@ -7,6 +7,9 @@ in_search_index = true
 [taxonomies]
 tags = ["Travel", "Personal"]
 [extra]
+photo = "static/images/travel/hp22/10.jpg"
+place = "Dharamshala"
+region = "hills"
 og_preview_img = "/images/travel/hp22/10.jpg"
 +++
 

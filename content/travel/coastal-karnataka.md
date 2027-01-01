@@ -10,6 +10,11 @@ type = "post"
 [taxonomies]
   tags = ["travel"]
 
+[extra]
+photo = "static/images/travel/ka23/coastal-karnataka-30.jpg"
+place = "Coastal Karnataka"
+region = "ghats"
+
 +++
 
 Every now and then, we all crave an escape from the humdrum of our daily lives. The call to pack our bags, hit the open road, and drive until the city skyline becomes a distant memory can be irresistible. This time, my heart was set on Udupi. I had never been there before, but tales of relaxing vacations from folks who've been there definitely piqued my interest. I longed for a holiday away from the pressure of ticking off Instagram-worthy locations—a vacation that was genuinely restful.

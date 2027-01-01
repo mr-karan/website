@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} | {{ super() }}{% endblock title %}
+{% block region %}hills{% endblock region %}
+{% block seed %}9{% endblock seed %}
+{% block kind %}shop{% endblock kind %}
+{% block styles %}<link rel="stylesheet" href="{{ get_url(path="styles/things.css", cachebust=true) }}"><link rel="stylesheet" href="{{ get_url(path="styles/shop.css", cachebust=true) }}">{% endblock styles %}
+{% block lettering %}<h1 class="painted" data-paint>{{ section.title }}</h1>{% endblock lettering %}
+
+{% block main %}
+{% include "art/labels.html" %}
+{%- set years = section.pages | group_by(attribute="year") %}
+{%- set order = [p.year for p in section.pages] | unique | sort | reverse %}
+<div class="intro"><p>{{ section.description | markdown(inline=true) | safe }}.</p></div>
+<div class="shop lit">
+  <div class="awning" aria-hidden="true"></div>
+  <ul class="shelf">
+    {%- for y in order %}{% for p in years[y] %}
+    <li>{% if loop.first %}<h2>{{ y }}</h2>{% endif %}{{<matchbox page={p} />}}</li>
+    {%- endfor %}{% endfor %}
+  </ul>
+</div>
+{% endblock main %}

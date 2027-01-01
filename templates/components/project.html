@@ -1,0 +1,10 @@
+{# One project in the gazetteer. Its height is its stars. #}
+{% component project(p: map) -%}
+{%- set going = p.commits > 0 and p.archived is not defined -%}
+<li id="p-{{ p.name }}" data-stars="{{ p.stars }}" data-begun="{{ p.created }}" tabindex="-1">
+  <h3><a href="{{ p.links[0].url }}">{{ p.name }}</a></h3>
+  {%- if p.stars >= 10 %} <b class="high">{{ p.stars | num_format }} m</b>{% endif %}
+  <p>{{ p.description }}</p>
+  <small>{% if p.language is defined %}{{ p.language }}, {% endif %}{% if going %}{% if p.language is defined %}since{% else %}Since{% endif %} {{ p.created }}{% else %}{{ p.created }}{% if p.updated != p.created %} to {{ p.updated }}{% endif %}{% endif %}{% if p.archived is defined %}, archived{% endif %}{% if p.links | length > 1 %}, <a href="{{ p.links[1].url }}">{{ p.links[1].name }}</a>{% endif %}</small>
+</li>
+{%- endcomponent project %}

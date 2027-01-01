@@ -37,10 +37,8 @@ push:
 	git commit -m "automated push"
 	git push origin main
 
-# Update project metadata from GitHub
+# Pick the projects worth showing and their stars from GitHub
 projects:
-	@echo "Fetching latest project metadata from GitHub..."
-	@uv run scripts/fetch_all_github_projects.py mr-karan > content/projects/data.toml
-	@echo "Successfully updated content/projects/data.toml"
+	@uv run scripts/fetch_all_github_projects.py
 
 .PHONY: all preview build deploy check-env push projects og-images
